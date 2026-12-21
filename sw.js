@@ -1,4 +1,4 @@
-const CACHE = "fitlog-v1";
+const CACHE = "fitlog-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
