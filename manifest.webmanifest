@@ -1,0 +1,19 @@
+{
+  "name": "FITLOG | トレーニング管理",
+  "short_name": "FITLOG",
+  "description": "トレーニングメニューと日々の運動を記録するアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f2",
+  "theme_color": "#10211d",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
