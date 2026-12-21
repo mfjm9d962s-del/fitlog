@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10211d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FITLOG">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.svg">
+<title>FITLOG | トレーニング管理</title>
+<style>
+:root{--bg:#f3f5f2;--paper:#fff;--ink:#172421;--muted:#718078;--line:#e1e8e2;--dark:#10211d;--mint:#a7edc1;--pale:#e2f8e9;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}.app{max-width:900px;margin:auto;padding:0 15px 90px}.top{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.12em}.brand b{display:inline-grid;place-items:center;background:var(--dark);color:var(--mint);width:34px;height:34px;border-radius:11px;margin-right:8px}.muted,small{color:var(--muted)}.nav{display:flex;gap:6px;background:#e8eee9;padding:5px;border-radius:14px;overflow:auto;margin-bottom:18px}.nav button{flex:1;border:0;background:none;padding:10px 8px;border-radius:10px;color:var(--muted);font-weight:800;white-space:nowrap}.nav button.active{background:var(--dark);color:white}.view{display:none}.view.active{display:block}.hero{background:var(--dark);color:white;border-radius:22px;padding:23px;margin-bottom:16px}.hero p{color:#c3d1c9;margin:4px 0 0}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:900;color:#8bb99a}.hero h1{font-size:25px;line-height:1.3;margin:8px 0}.grid{display:grid;gap:12px}.stats{grid-template-columns:repeat(3,1fr);margin:14px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.stat strong{font-size:25px;display:block}.stat span{font-size:11px;color:var(--muted)}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 5px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;border-radius:11px;background:var(--dark);color:white;font-weight:800;padding:11px 15px}.btn.mint{background:var(--mint);color:var(--dark)}.btn.light{background:#edf2ee;color:var(--dark)}.btn.red{background:#fff0ed;color:#a63e30}.btn:disabled{opacity:.45}.stack{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:10px;align-items:center}.emoji{width:40px;height:40px;display:grid;place-items:center;background:var(--pale);border-radius:12px;font-size:20px;flex-shrink:0}.grow{flex:1;min-width:0}.tag{display:inline-block;background:var(--pale);color:#32754a;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800}.field{display:grid;gap:4px;margin:9px 0}.field label{font-size:12px;font-weight:800;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}input[type=checkbox]{width:19px;height:19px;accent-color:#23894b}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.full{grid-column:1/-1}.hidden{display:none!important}.setrow{display:grid;grid-template-columns:42px 1fr 1fr 34px;gap:6px;align-items:center;margin:7px 0}.setrow input{padding:8px;text-align:center}.setrow button{border:0;background:#f1f4f1;border-radius:9px;padding:8px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:50px;background:white;border:1px solid var(--line);border-radius:9px;padding:5px;text-align:center;font-size:12px}.day.done{background:var(--pale);border-color:#b8e7c7}.day.today{outline:2px solid var(--dark)}.day small{display:block;font-size:9px}.guide{background:#f8faf8;border-radius:12px;padding:12px;margin-top:8px;font-size:13px}.notice{background:#fff6e8;color:#79572d;padding:11px;border-radius:11px;font-size:12px}.timer{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}.footer{text-align:center;color:#87938b;font-size:11px;margin:22px 0}
+@media(max-width:520px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.nav button{font-size:12px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><b>✳</b>FITLOG</div><small>YOUR TRAINING PARTNER</small></header>
+<nav class="nav">
+<button class="active" data-tab="home">ホーム</button><button data-tab="menu">メニュー</button><button data-tab="record">記録</button><button data-tab="guide">器具ガイド</button>
+</nav>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">BUILD YOUR BEST</div><h1>今日の一歩を、記録しよう。</h1><p>無理なく続けて、理想の身体へ。</p><div style="margin-top:16px"><button class="btn mint" onclick="startWorkout()">トレーニングを開始</button></div></div>
+<div class="grid stats"><div class="card stat"><span>今月の回数</span><strong id="monthCount">0</strong><span>回</span></div><div class="card stat"><span>累計トレーニング</span><strong id="totalCount">0</strong><span>回</span></div><div class="card stat"><span>合計時間</span><strong id="totalTime">0</strong><span>分</span></div></div>
+<div class="card"><div class="row"><h2>今日のおすすめ</h2><span class="tag">週2回目安</span></div><p class="muted">初心者向け・全身をバランスよく鍛える基本メニュー</p><div id="recommended" class="stack"></div><button class="btn" style="width:100%;margin-top:12px" onclick="startWorkout()">このメニューで開始</button></div>
+<div class="card"><h2>最近の記録</h2><div id="recent"></div></div>
+</section>
+<section id="menu" class="view">
+<div class="row"><div><div class="eyebrow">MY TRAINING</div><h2>メニューを組む</h2></div><button class="btn mint" onclick="showAddExercise()">＋種目を追加</button></div>
+<p class="muted">種目を選んで自分だけのトレーニングメニューを作れます。</p>
+<div class="field"><label>部位で絞り込み</label><select id="filter" onchange="renderExercises()"><option value="すべて">すべて</option><option>胸</option><option>背中</option><option>肩</option><option>腕</option><option>脚</option><option>腹</option></select></div>
+<div id="exerciseList" class="stack"></div>
+<div class="card" style="margin-top:14px"><h2>自分のメニュー</h2><div id="myMenu"></div><button class="btn" style="width:100%;margin-top:10px" onclick="startWorkout()">選択したメニューで開始</button></div>
+<div id="addBox" class="card hidden"><h2>種目を追加</h2><div class="formgrid"><div class="field"><label>種目名</label><input id="newName" placeholder="例：チェストプレス"></div><div class="field"><label>部位</label><select id="newPart"><option>胸</option><option>背中</option><option>肩</option><option>腕</option><option>脚</option><option>腹</option></select></div><div class="field"><label>目標セット数</label><input id="newSets" type="number" min="1" max="8" value="3"></div><div class="field"><label>目標回数</label><input id="newReps" type="number" min="1" max="50" value="10"></div><div class="field full"><label>器具・メモ</label><input id="newMemo" placeholder="例：マシン／フォームの注意点"></div></div><div class="row"><button class="btn light" onclick="document.getElementById('addBox').classList.add('hidden')">閉じる</button><button class="btn" onclick="addExercise()">追加する</button></div></div>
+</section>
+<section id="record" class="view">
+<div class="eyebrow">TRAINING HISTORY</div><h2>トレーニング記録</h2>
+<div class="card"><div class="row"><button class="btn light" onclick="changeMonth(-1)">‹</button><h3 id="monthTitle"></h3><button class="btn light" onclick="changeMonth(1)">›</button></div><div class="calendar" id="calendar" style="margin-top:12px"></div><p class="muted" style="font-size:11px;margin:10px 0 0">緑色の日がトレーニング実施日です。</p></div>
+<div class="card"><h2 id="selectedTitle">記録一覧</h2><div id="dayLogs"></div></div>
+</section>
+<section id="guide" class="view">
+<div class="eyebrow">HOW TO USE</div><h2>器具・フォームガイド</h2><p class="muted">初めて使う器具は、軽い重量からフォームを確認しましょう。</p><div id="guideList" class="stack"></div>
+<div class="notice" style="margin-top:12px">痛みが出る場合はすぐに中止してください。重量やシート位置は施設スタッフにも確認しましょう。</div>
+</section>
+<div class="footer">FITLOG · TRAIN SMART, STAY CONSISTENT</div>
+</div>
+<div id="session" class="hidden" style="position:fixed;inset:0;background:#f3f5f2;z-index:10;overflow:auto;padding:15px">
+<div style="max-width:760px;margin:auto"><div class="row"><div><div class="eyebrow">WORKOUT SESSION</div><h2>トレーニング中</h2></div><button class="btn light" onclick="cancelWorkout()">終了</button></div>
+<div class="card"><div class="row"><div><small>経過時間</small><div class="timer" id="timer">00:00</div></div><div><small>実施日</small><strong id="sessionDate"></strong></div></div></div>
+<div id="sessionExercises"></div><div class="card"><div class="field"><label>今日のメモ</label><textarea id="sessionNote" rows="2" placeholder="体調や気づいたこと"></textarea></div><button class="btn mint" style="width:100%" onclick="finishWorkout()">記録を保存する</button></div></div></div>
+<div id="toast" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10211d;color:white;border-radius:30px;padding:10px 16px;opacity:0;transition:.2s;z-index:30"></div>
+<script>
+const baseExercises=[
+{name:"チェストプレス",part:"胸",sets:3,reps:10,memo:"胸の前で押す。肩をすくめず、背中をシートにつける。",machine:"マシン",emoji:"🏋️"},
+{name:"ラットプルダウン",part:"背中",sets:3,reps:10,memo:"バーを鎖骨付近へ引く。身体を大きく反らさない。",machine:"マシン",emoji:"↘️"},
+{name:"シーテッドロー",part:"背中",sets:2,reps:12,memo:"背筋を伸ばし、肘を後ろへ引く。反動を使わない。",machine:"マシン",emoji:"🚣"},
+{name:"ショルダープレス",part:"肩",sets:2,reps:10,memo:"腰を反らしすぎず、真上へ押す。",machine:"マシン",emoji:"💪"},
+{name:"アームカール",part:"腕",sets:2,reps:12,memo:"肘の位置を固定し、ゆっくり曲げ伸ばしする。",machine:"ダンベル",emoji:"💪"},
+{name:"レッグプレス",part:"脚",sets:3,reps:12,memo:"膝とつま先の向きをそろえ、膝を伸ばし切らない。",machine:"マシン",emoji:"🦵"},
+{name:"レッグカール",part:"脚",sets:2,reps:12,memo:"反動を使わず、ゆっくり戻す。",machine:"マシン",emoji:"🦿"},
+{name:"クランチ",part:"腹",sets:2,reps:15,memo:"腰を反らさず、おへそを覗くように上体を丸める。",machine:"マット",emoji:"🔥"}
+];
+let exercises=JSON.parse(localStorage.getItem("fitlog_exercises")||"null")||baseExercises;
+let chosen=JSON.parse(localStorage.getItem("fitlog_chosen")||"null")||["チェストプレス","ラットプルダウン","ショルダープレス","レッグプレス","クランチ"];
+let logs=JSON.parse(localStorage.getItem("fitlog_logs")||"[]");
+let monthCursor=new Date();let selectedDate=iso(new Date());let startAt=0,tick=null,sessionData=[];
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function save(){localStorage.setItem("fitlog_exercises",JSON.stringify(exercises));localStorage.setItem("fitlog_chosen",JSON.stringify(chosen));localStorage.setItem("fitlog_logs",JSON.stringify(logs))}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));renderAll()});
+function renderExercises(){let f=document.getElementById("filter").value;let arr=exercises.filter(x=>f==="すべて"||x.part===f);document.getElementById("exerciseList").innerHTML=arr.map(x=>'<div class="item"><div class="emoji">'+x.emoji+'</div><div class="grow"><strong>'+esc(x.name)+'</strong><small>'+x.part+' · '+x.machine+' · '+x.sets+'セット × '+x.reps+'回</small></div><button class="btn '+(chosen.includes(x.name)?"mint":"light")+'" onclick="toggleChoice('+JSON.stringify(x.name)+')">'+(chosen.includes(x.name)?"選択中":"追加")+'</button><button class="btn light" onclick="guideOne('+JSON.stringify(x.name)+')">？</button></div>').join("")||'<p class="muted">種目がありません。</p>';renderChosen()}
+function renderChosen(){document.getElementById("myMenu").innerHTML=chosen.map(n=>{let x=exercises.find(e=>e.name===n);return x?'<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span>'+esc(x.name)+' <small>'+x.sets+'×'+x.reps+'</small></span><button class="btn red" onclick="toggleChoice('+JSON.stringify(n)+')">削除</button></div>':""}).join("")||'<p class="muted">種目を追加してください。</p>'}
+function toggleChoice(n){chosen=chosen.includes(n)?chosen.filter(x=>x!==n):[...chosen,n];save();renderExercises()}
+function showAddExercise(){document.getElementById("addBox").classList.remove("hidden");document.getElementById("addBox").scrollIntoView({behavior:"smooth"})}
+function addExercise(){let name=document.getElementById("newName").value.trim();if(!name)return toast("種目名を入力してください");if(exercises.some(x=>x.name===name))return toast("同じ名前の種目があります");exercises.push({name,part:document.getElementById("newPart").value,sets:Math.max(1,+document.getElementById("newSets").value||3),reps:Math.max(1,+document.getElementById("newReps").value||10),memo:document.getElementById("newMemo").value||"フォームを確認しながら行う。",machine:"自由設定",emoji:"🏋️"});chosen.push(name);save();document.getElementById("newName").value="";document.getElementById("newMemo").value="";document.getElementById("addBox").classList.add("hidden");renderExercises();toast("種目を追加しました")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function guideOne(n){let x=exercises.find(e=>e.name===n);if(!x)return;alert(x.name+"\\n\\n"+x.memo+"\\n\\n目安："+x.sets+"セット × "+x.reps+"回\\n\\n最初は軽い重量でフォームを確認しましょう。")}
+function renderGuides(){document.getElementById("guideList").innerHTML=exercises.map(x=>'<div class="item"><div class="emoji">'+x.emoji+'</div><div class="grow"><strong>'+esc(x.name)+' <small>'+x.part+'</small></strong><div class="guide">'+esc(x.memo)+'<br><small>目安：'+x.sets+'セット × '+x.reps+'回 · '+x.machine+'</small></div></div></div>').join("")}
+function startWorkout(){let names=chosen.length?chosen:["チェストプレス","ラットプルダウン","レッグプレス"];sessionData=names.map(n=>{let x=exercises.find(e=>e.name===n);return {...x,entries:Array.from({length:x.sets},()=>({weight:"",reps:x.reps,done:false}))}});startAt=Date.now();document.getElementById("sessionDate").textContent=new Date().toLocaleDateString("ja-JP");document.getElementById("session").classList.remove("hidden");document.getElementById("session").style.display="block";document.getElementById("sessionExercises").innerHTML=sessionData.map((x,i)=>'<div class="card"><div class="row"><div><h3>'+esc(x.name)+'</h3><small>'+x.part+' · '+x.machine+'</small></div><span class="tag">'+x.sets+'セット目安</span></div><p class="muted" style="font-size:12px">'+esc(x.memo)+'</p><div class="setrow" style="font-size:11px;color:var(--muted)"><b>セット</b><b>重量 kg</b><b>回数</b><b>✓</b></div>'+x.entries.map((e,j)=>'<div class="setrow"><b>'+(j+1)+'</b><input type="number" min="0" step="0.5" placeholder="kg" onchange="updateSet('+i+','+j+',\\'weight\\',this.value)"><input type="number" min="1" value="'+e.reps+'" onchange="updateSet('+i+','+j+',\\'reps\\',this.value)"><input type="checkbox" onchange="updateSet('+i+','+j+',\\'done\\',this.checked)"></div>').join("")+'</div>').join("");clearInterval(tick);tick=setInterval(updateTimer,1000);updateTimer()}
+function updateSet(i,j,k,v){sessionData[i].entries[j][k]=v}
+function updateTimer(){let sec=Math.floor((Date.now()-startAt)/1000);document.getElementById("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function cancelWorkout(){if(confirm("記録せずに終了しますか？")){clearInterval(tick);document.getElementById("session").style.display="none";document.getElementById("session").classList.add("hidden")}}
+function finishWorkout(){let duration=Math.max(1,Math.round((Date.now()-startAt)/60000));logs.unshift({date:iso(new Date()),duration,items:sessionData.map(x=>({name:x.name,part:x.part,entries:x.entries})),note:document.getElementById("sessionNote").value});save();clearInterval(tick);document.getElementById("session").style.display="none";document.getElementById("session").classList.add("hidden");document.getElementById("sessionNote").value="";renderAll();toast("トレーニングを保存しました")}
+function renderCalendar(){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);document.getElementById("monthTitle").textContent=y+"年 "+(m+1)+"月";let html=["日","月","火","水","木","金","土"].map(x=>'<div class="muted" style="text-align:center;font-size:11px">'+x+'</div>').join("");for(let i=0;i<first.getDay();i++)html+='<div></div>';for(let d=1;d<=last.getDate();d++){let key=iso(new Date(y,m,d)),done=logs.some(x=>x.date===key);html+='<button class="day '+(done?"done ":"")+(key===iso(new Date())?"today ":"")+'" onclick="selectDay(\\''+key+'\\')">'+d+(done?'<small>●</small>':"")+'</button>'}document.getElementById("calendar").innerHTML=html;renderDayLogs()}
+function changeMonth(n){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+n,1);renderCalendar()}
+function selectDay(d){selectedDate=d;renderCalendar()}
+function renderDayLogs(){document.getElementById("selectedTitle").textContent=selectedDate+" の記録";let arr=logs.filter(x=>x.date===selectedDate);document.getElementById("dayLogs").innerHTML=arr.map(x=>'<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row"><strong>'+x.items.length+'種目 · '+x.duration+'分</strong><button class="btn red" onclick="deleteLog('+logs.indexOf(x)+')">削除</button></div><small>'+x.items.map(y=>esc(y.name)).join("、")+'</small>'+(x.note?'<p class="muted">'+esc(x.note)+'</p>':"")+'</div>').join("")||'<p class="muted">この日の記録はありません。</p>'}
+function deleteLog(i){if(confirm("この記録を削除しますか？")){logs.splice(i,1);save();renderAll()}}
+function renderHome(){let now=new Date(),month=iso(new Date(now.getFullYear(),now.getMonth(),1)).slice(0,7);document.getElementById("monthCount").textContent=logs.filter(x=>x.date.startsWith(month)).length;document.getElementById("totalCount").textContent=logs.length;document.getElementById("totalTime").textContent=logs.reduce((a,x)=>a+x.duration,0);let rec=chosen.slice(0,5).map(n=>exercises.find(x=>x.name===n)).filter(Boolean);document.getElementById("recommended").innerHTML=rec.map(x=>'<div class="row"><span>'+x.emoji+' '+esc(x.name)+'</span><small>'+x.sets+'×'+x.reps+'</small></div>').join("");document.getElementById("recent").innerHTML=logs.slice(0,3).map(x=>'<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>'+x.date+'</span><small>'+x.items.length+'種目 · '+x.duration+'分</small></div>').join("")||'<p class="muted">まだ記録がありません。最初のトレーニングを始めましょう。</p>'}
+function renderAll(){renderHome();renderExercises();renderGuides();renderCalendar()}
+renderAll();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
