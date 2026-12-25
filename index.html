@@ -18,6 +18,13 @@
 @media(max-width:760px){.pet-panel{padding:16px;gap:10px}.pet-avatar{width:104px;height:104px;border-radius:23px}.pet-creature{transform:scale(.88)}.pet-level{font-size:22px}.pet-rule{font-size:9px}.target-pills{gap:6px}.target-pills span{padding:7px 11px}}
 @media(max-width:760px){.app{padding:0 14px 85px}.topbar{height:65px}.hero{padding:23px;display:block}.hero h1{font-size:24px}.hero .cta{margin-top:20px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px}.stat .num{font-size:23px}.two-col,.calendar-wrap{grid-template-columns:1fr}.exercise-list{grid-template-columns:1fr}.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{font-size:24px}.panel{padding:16px}.cal-day{min-height:55px;padding:5px}.nav{margin-bottom:18px}.nav button{padding:9px 13px}.session-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 @media(min-width:761px){.modal-backdrop{align-items:center}}
+
+.muscle-map{margin:14px 0 18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel,rgba(127,127,127,.05))}
+.muscle-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.muscle-map-head strong{font-size:15px}.muscle-map-head span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.muscle-map-head i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444}
+.muscle-map svg{display:block;width:100%;max-width:390px;margin:0 auto;height:auto;overflow:visible}
+.muscle-map .map-label{font-size:11px;fill:var(--muted,#888)}
+.muscle-map>p{margin:4px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -293,18 +300,38 @@ function renderUniversalEquipment(){
  document.getElementById('equipmentCatalogHint').textContent=results.length?'タップすると鍛えられる場所・やり方・意識するポイント・動画を確認できます。':'条件に合う器具がありません。検索語や絞り込みを変更してください。';
  host.innerHTML=results.map(e=>'<div class="equipment-card guide-equipment-card"><div class="eq-topline"><span class="eq-icon">'+e.icon+'</span><span class="tag">'+escapeHtml(e.type)+'</span></div><strong>'+escapeHtml(e.name)+'</strong><p>'+escapeHtml(e.parts)+'</p><div class="smalltext muted">'+escapeHtml(e.part)+' · '+escapeHtml(e.focus)+'</div><button class="btn ghost small" style="margin-top:10px" onclick="showUniversalEquipment(\''+e.id+'\')">使い方・動画を見る →</button></div>').join('');
 }
+
+function muscleMapSvg(e){
+ const p=[e.part||'',e.parts||'',e.assist||'',e.name||''].join(' ').toLowerCase();
+ const has=(...w)=>w.some(x=>p.includes(x));
+ const front=[],back=[];
+ const el=(x,y,rx,ry)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>';
+ const path=d=>'<path d="'+d+'"/>';
+ if(has('胸','大胸筋','chest','pec')){front.push(el(89,106,23,13),el(111,106,23,13))}
+ if(has('肩','三角筋','shoulder','リアデルト')){front.push(el(66,83,11,15),el(134,83,11,15));back.push(el(237,83,12,15),el(283,83,12,15))}
+ if(has('背中','広背筋','僧帽筋','菱形筋','大円筋','lat','row','背部')){back.push(path('M244 91 Q260 83 276 91 L288 137 Q278 151 260 146 Q242 151 232 137 Z'),path('M252 76 L260 90 L268 76 L274 103 L260 116 L246 103 Z'))}
+ if(has('腕','上腕','二頭筋','三頭筋','前腕','biceps','triceps')){front.push(el(58,112,8,22),el(142,112,8,22));back.push(el(228,113,8,22),el(292,113,8,22))}
+ if(has('お腹','腹','腹直筋','腹斜筋','core','ab')){front.push(path('M91 121 Q100 116 109 121 L108 163 Q100 170 92 163 Z'),path('M84 125 Q91 124 93 134 L89 157 L80 148 Z'),path('M116 125 Q109 124 107 134 L111 157 L120 148 Z'))}
+ if(has('脚','大腿','ハムストリングス','四頭筋','quadriceps','glute','有酸素','心肺')){front.push(el(88,194,13,30),el(112,194,13,30));back.push(el(248,191,13,29),el(272,191,13,29))}
+ if(has('お尻','臀筋','glute','大臀筋','中臀筋','小臀筋')){back.push(el(249,151,14,14),el(271,151,14,14))}
+ if(has('ふくらはぎ','腓腹筋','ヒラメ筋','calf','有酸素','心肺')){front.push(el(89,250,8,22),el(111,250,8,22));back.push(el(249,247,9,22),el(271,247,9,22))}
+ if(!front.length&&!back.length){front.push(el(100,140,20,45));back.push(el(260,140,20,45))}
+ const base=x=>'<g fill="#d8dce2" stroke="#9aa2ad" stroke-width="1.5"><circle cx="'+x+'" cy="30" r="13"/><path d="M'+(x-13)+' 48 Q'+x+' 40 '+(x+13)+' 48 L'+(x+18)+' 118 Q'+(x+15)+' 128 '+(x+13)+' 137 L'+(x+12)+' 174 L'+(x+20)+' 229 L'+(x+13)+' 274 L'+(x+4)+' 274 L'+(x+2)+' 226 L'+x+' 181 L'+(x-2)+' 226 L'+(x-4)+' 274 L'+(x-13)+' 274 L'+(x-20)+' 229 L'+(x-12)+' 174 L'+(x-13)+' 137 Q'+(x-15)+' 128 '+(x-18)+' 118 Z"/><path d="M'+(x-15)+' 57 L'+(x-34)+' 117 L'+(x-29)+' 160 L'+(x-22)+' 159 L'+(x-22)+' 119 L'+(x-5)+' 80 M'+(x+15)+' 57 L'+(x+34)+' 117 L'+(x+29)+' 160 L'+(x+22)+' 159 L'+(x+22)+' 119 L'+(x+5)+' 80" fill="none" stroke="#9aa2ad" stroke-width="9" stroke-linecap="round"/></g>';
+ const hot=a=>'<g fill="#ef4444" stroke="#b91c1c" stroke-width="1.1" opacity=".95">'+a.join('')+'</g>';
+ return '<div class="muscle-map"><div class="muscle-map-head"><strong>効く部位マップ</strong><span><i></i>主に刺激される部位</span></div><svg viewBox="0 0 360 300" role="img" aria-label="前面と背面の人体図。赤い部分が主に刺激される筋肉"><text x="100" y="16" text-anchor="middle" class="map-label">前面</text><text x="260" y="16" text-anchor="middle" class="map-label">背面</text>'+base(100)+base(260)+hot(front)+hot(back)+'</svg><p class="smalltext muted">赤色は主に刺激される筋肉の目安です。フォームや種目によって補助筋の働きも変わります。</p></div>';
+}
 function showUniversalEquipment(id){
  const e=universalEquipment.find(x=>x.id===id);if(!e)return;
  const videoUrl=e.videoUrl||('https://www.youtube.com/results?search_query='+encodeURIComponent((e.videoQuery||e.name+' 使い方')+' 実演'));
  const videoLabel=e.videoUrl?'メーカー公式の解説動画を見る':'実演動画をYouTubeで探す';
- openModal('<div class="modal-head"><div><span class="tag green-tag">'+escapeHtml(e.type)+' · '+escapeHtml(e.part)+'</span><h2 style="margin-top:8px">'+e.icon+' '+escapeHtml(e.name)+'</h2><div class="muted smalltext">主に効く場所：'+escapeHtml(e.parts)+'</div></div><button class="close" onclick="closeModal()">×</button></div><div style="margin-top:15px"><div class="guide-detail-section"><div class="panel-title">一緒に働く筋肉</div><p>'+escapeHtml(e.assist||'種目やフォームによって異なります。')+'</p></div><div class="guide-detail-section"><div class="panel-title">意識するポイント</div><p>'+escapeHtml(e.focus)+'</p></div><div class="guide-detail-section"><div class="panel-title">最初のセッティング</div><p>'+escapeHtml(e.setup)+'</p></div><div class="guide-detail-section"><div class="panel-title">基本的なやり方</div><ol class="steps">'+e.steps.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ol></div><div class="guide-detail-section"><div class="panel-title">効かせるコツ</div><ul class="guide-bullets">'+e.cues.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><div class="guide-detail-section"><div class="panel-title">よくあるNG</div><ul class="guide-bullets">'+e.mistakes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><a class="btn green video-action" href="'+videoUrl+'" target="_blank" rel="noopener">'+videoLabel+' ↗</a><p class="smalltext muted">'+(e.videoUrl?'Life Fitness / Hammer Strength の公式解説動画です。':'YouTubeの種目別検索結果を開きます。動画の投稿者・機種を確認して選んでください。')+'</p><div class="note">安全：最初は軽い負荷で動作を確認してください。マシンの軸・シート・パッド・ロックは機種ごとに異なります。痛みやしびれが出る場合は中止してください。重量に迷う場合は施設スタッフに確認してください。</div></div>');
+ openModal('<div class="modal-head"><div><span class="tag green-tag">'+escapeHtml(e.type)+' · '+escapeHtml(e.part)+'</span><h2 style="margin-top:8px">'+e.icon+' '+escapeHtml(e.name)+'</h2><div class="muted smalltext">主に効く場所：'+escapeHtml(e.parts)+'</div></div><button class="close" onclick="closeModal()">×</button></div>'+muscleMapSvg(e)+'<div style="margin-top:15px"><div class="guide-detail-section"><div class="panel-title">一緒に働く筋肉</div><p>'+escapeHtml(e.assist||'種目やフォームによって異なります。')+'</p></div><div class="guide-detail-section"><div class="panel-title">意識するポイント</div><p>'+escapeHtml(e.focus)+'</p></div><div class="guide-detail-section"><div class="panel-title">最初のセッティング</div><p>'+escapeHtml(e.setup)+'</p></div><div class="guide-detail-section"><div class="panel-title">基本的なやり方</div><ol class="steps">'+e.steps.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ol></div><div class="guide-detail-section"><div class="panel-title">効かせるコツ</div><ul class="guide-bullets">'+e.cues.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><div class="guide-detail-section"><div class="panel-title">よくあるNG</div><ul class="guide-bullets">'+e.mistakes.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div><a class="btn green video-action" href="'+videoUrl+'" target="_blank" rel="noopener">'+videoLabel+' ↗</a><p class="smalltext muted">'+(e.videoUrl?'Life Fitness / Hammer Strength の公式解説動画です。':'YouTubeの種目別検索結果を開きます。動画の投稿者・機種を確認して選んでください。')+'</p><div class="note">安全：最初は軽い負荷で動作を確認してください。マシンの軸・シート・パッド・ロックは機種ごとに異なります。痛みやしびれが出る場合は中止してください。重量に迷う場合は施設スタッフに確認してください。</div></div>');
 }
 function showEquipment(id){
  const e=gym()?.equipment.find(x=>x.id===id);if(!e)return;
  const match=universalEquipment.find(x=>x.name===e.name||x.name.includes(e.name)||e.name.includes(x.name));
  if(match){showUniversalEquipment(match.id);return}
  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(e.name+' 使い方 実演');
- openModal('<div class="modal-head"><div><span class="tag green-tag">'+escapeHtml(e.cat)+'</span><h2>'+escapeHtml(e.icon||'⚙️')+' '+escapeHtml(e.name)+'</h2><p class="smalltext muted">鍛えられる場所：'+escapeHtml(e.parts||'器具により異なる')+'</p></div><button class="close" onclick="closeModal()">×</button></div><ol class="steps">'+(e.steps||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ol><p>'+escapeHtml(e.tips||'軽い負荷で動作を確認してください。')+'</p><a class="btn green video-action" href="'+url+'" target="_blank" rel="noopener">実演動画をYouTubeで探す ↗</a>');
+ openModal('<div class="modal-head"><div><span class="tag green-tag">'+escapeHtml(e.cat)+'</span><h2>'+escapeHtml(e.icon||'⚙️')+' '+escapeHtml(e.name)+'</h2><p class="smalltext muted">鍛えられる場所：'+escapeHtml(e.parts||'器具により異なる')+'</p></div><button class="close" onclick="closeModal()">×</button></div>'+muscleMapSvg({part:e.cat,parts:e.parts||e.name,name:e.name})+'<ol class="steps">'+(e.steps||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ol><p>'+escapeHtml(e.tips||'軽い負荷で動作を確認してください。')+'</p><a class="btn green video-action" href="'+url+'" target="_blank" rel="noopener">実演動画をYouTubeで探す ↗</a>');
 }
 
 function changeGym(id){if(!data.gyms.some(g=>g.id===id))return;data.selectedGymId=id;save();toast('利用するジムを変更しました')}
